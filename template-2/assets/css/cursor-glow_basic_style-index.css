@@ -1,0 +1,1 @@
+.im-cursor-glow{border-radius:50%;left:0;mix-blend-mode:multiply;opacity:0;pointer-events:none;position:fixed;top:0;transform:translate(-50%,-50%);transition:opacity .2s ease,transform .2s ease;z-index:40}.im-cursor-glow.is-visible{opacity:.6}

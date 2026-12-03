@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Admin Editor — Wedding Invitation Studio</title>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+		rel="stylesheet" />
+	<style>
+		:root {
+			--burgundy: #721022;
+			--burgundy-dark: #550b18;
+			--gold: #b8860b;
+			--sand: #e9dbbe;
+			--paper: #fbf9f6;
+			--ink: #2b181c;
+			--muted: #664c51;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			min-height: 100vh;
+			background: linear-gradient(160deg, #fffdf8 0%, #f9ebe6 100%);
+			font-family: 'Poppins', sans-serif;
+			color: var(--ink);
+			padding: 32px 18px 60px;
+		}
+
+		.wrap {
+			width: min(1100px, 100%);
+			margin: 0 auto;
+		}
+
+		header.top {
+			text-align: center;
+			margin-bottom: 24px;
+		}
+
+		h1 {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: clamp(2rem, 4.6vw, 3rem);
+			color: var(--burgundy);
+		}
+
+		p.sub {
+			color: var(--muted);
+			font-size: 14px;
+			margin-top: 6px;
+		}
+
+		.top-links {
+			margin-top: 12px;
+			display: flex;
+			justify-content: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.studio-card {
+			background: #ffffff;
+			border: 1px solid var(--sand);
+			border-radius: 20px;
+			padding: 26px 24px;
+			box-shadow: 0 16px 40px rgba(114, 16, 34, 0.08);
+			margin-bottom: 36px;
+		}
+
+		.studio-head {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding-bottom: 16px;
+			border-bottom: 1px solid var(--sand);
+			margin-bottom: 20px;
+		}
+
+		.studio-head h2 {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 28px;
+			color: var(--burgundy);
+		}
+
+		.active-pill {
+			display: inline-flex;
+			align-items: center;
+			padding: 6px 14px;
+			border-radius: 999px;
+			background: var(--paper);
+			border: 1px solid var(--sand);
+			font-size: 12px;
+			font-weight: 500;
+			color: var(--burgundy);
+		}
+
+		.sec-label {
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--gold);
+			margin: 20px 0 12px;
+		}
+
+		.form-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 14px;
+		}
+
+		.field {
+			display: flex;
+			flex-direction: column;
+			gap: 5px;
+		}
+
+		.field.span-2 {
+			grid-column: span 2;
+		}
+
+		@media (max-width: 640px) {
+			.field.span-2 {
+				grid-column: span 1;
+			}
+		}
+
+		label {
+			font-size: 12px;
+			font-weight: 500;
+			color: var(--muted);
+		}
+
+		input[type="text"],
+		input[type="date"],
+		input[type="file"] {
+			width: 100%;
+			padding: 10px 12px;
+			border-radius: 12px;
+			border: 1px solid var(--sand);
+			background: var(--paper);
+			font-family: 'Poppins', sans-serif;
+			font-size: 13px;
+			color: var(--ink);
+			outline: none;
+		}
+
+		input:focus {
+			border-color: var(--burgundy);
+			background: #ffffff;
+		}
+
+		.events-box {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+			gap: 12px;
+		}
+
+		.ev-row {
+			background: var(--paper);
+			border: 1px solid var(--sand);
+			border-radius: 14px;
+			padding: 12px 14px;
+		}
+
+		.ev-row h4 {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 19px;
+			color: var(--burgundy);
+			margin-bottom: 8px;
+		}
+
+		.ev-mini-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+		}
+
+		.ev-mini-grid .full {
+			grid-column: span 2;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px;
+			margin-top: 22px;
+			padding-top: 18px;
+			border-top: 1px solid var(--sand);
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 10px 20px;
+			border-radius: 999px;
+			background: var(--burgundy);
+			color: #ffffff;
+			text-decoration: none;
+			border: none;
+			font-family: 'Poppins', sans-serif;
+			font-size: 12.5px;
+			font-weight: 500;
+			cursor: pointer;
+			box-shadow: 0 8px 20px rgba(114, 16, 34, 0.2);
+			transition: transform 0.18s ease, background-color 0.18s ease;
+		}
+
+		.btn:hover {
+			background: var(--burgundy-dark);
+			transform: translateY(-1px);
+		}
+
+		.btn.secondary {
+			background: var(--paper);
+			color: var(--burgundy);
+			border: 1px solid var(--sand);
+			box-shadow: none;
+		}
+
+		.btn.secondary:hover {
+			background: #f3ece2;
+		}
+
+		.btn.gold {
+			background: var(--gold);
+			color: #ffffff;
+			box-shadow: 0 6px 16px rgba(184, 134, 11, 0.25);
+		}
+
+		.csv-drop {
+			border: 2px dashed #d4a64a;
+			border-radius: 16px;
+			background: linear-gradient(135deg, #fffdf8 0%, #fbf4ea 100%);
+			padding: 18px 20px;
+			text-align: center;
+			cursor: pointer;
+			transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+			margin-bottom: 18px;
+		}
+
+		.csv-drop.is-over {
+			border-color: var(--burgundy);
+			background: #fdf0ed;
+			transform: scale(1.005);
+		}
+
+		.csv-drop-title {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 22px;
+			color: var(--burgundy);
+			font-weight: 600;
+		}
+
+		.csv-drop-sub {
+			font-size: 12.5px;
+			color: var(--muted);
+			margin: 4px 0 10px;
+		}
+
+		.csv-controls {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+		}
+
+		.csv-picker-wrap {
+			display: none;
+			margin-top: 12px;
+			padding-top: 12px;
+			border-top: 1px solid var(--sand);
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.csv-picker-wrap.is-visible {
+			display: flex;
+		}
+
+		.csv-picker-wrap select {
+			padding: 8px 12px;
+			border-radius: 10px;
+			border: 1px solid var(--sand);
+			background: #ffffff;
+			font-family: 'Poppins', sans-serif;
+			font-size: 12.5px;
+			color: var(--ink);
+		}
+
+		.status-msg {
+			font-size: 13px;
+			font-weight: 500;
+			color: #166534;
+			margin-left: auto;
+		}
+
+		.templates-title {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 30px;
+			color: var(--burgundy);
+			text-align: center;
+			margin-bottom: 18px;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+			gap: 18px;
+		}
+
+		.card {
+			background: #ffffff;
+			border: 1px solid var(--sand);
+			border-radius: 18px;
+			padding: 20px 16px;
+			text-align: center;
+			box-shadow: 0 12px 30px rgba(114, 16, 34, 0.07);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 10px;
+		}
+
+		.badge {
+			display: inline-block;
+			margin: 0 auto;
+			padding: 4px 12px;
+			border-radius: 999px;
+			background: var(--paper);
+			border: 1px solid var(--sand);
+			color: var(--gold);
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
+
+		.card h3 {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 24px;
+			color: var(--burgundy);
+		}
+
+		.card-btns {
+			display: flex;
+			gap: 8px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		#admin-lock-screen {
+			position: fixed;
+			inset: 0;
+			z-index: 99999;
+			background: linear-gradient(160deg, #fffdf8 0%, #f6e3e6 100%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
+
+		.lock-card {
+			width: min(400px, 100%);
+			background: #ffffff;
+			border: 1px solid var(--sand);
+			border-radius: 22px;
+			padding: 32px 26px;
+			text-align: center;
+			box-shadow: 0 20px 50px rgba(114, 16, 34, 0.14);
+		}
+
+		.lock-icon {
+			width: 54px;
+			height: 54px;
+			margin: 0 auto 14px;
+			border-radius: 50%;
+			background: var(--paper);
+			border: 1px solid var(--sand);
+			color: var(--burgundy);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.lock-card h2 {
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 30px;
+			color: var(--burgundy);
+			margin-bottom: 6px;
+		}
+
+		.lock-card p {
+			font-size: 13px;
+			color: var(--muted);
+			margin-bottom: 18px;
+		}
+
+		.lock-card input[type="password"] {
+			width: 100%;
+			padding: 12px 14px;
+			border-radius: 12px;
+			border: 1px solid var(--sand);
+			background: var(--paper);
+			font-family: 'Poppins', sans-serif;
+			font-size: 15px;
+			text-align: center;
+			letter-spacing: 0.2em;
+			color: var(--ink);
+			margin-bottom: 14px;
+			outline: none;
+		}
+
+		.lock-card input[type="password"]:focus {
+			border-color: var(--burgundy);
+			background: #ffffff;
+		}
+
+		.lock-err {
+			color: #b91c1c;
+			font-size: 12.5px;
+			margin-top: 10px;
+			min-height: 18px;
+		}
+
+		.pin-panel {
+			display: none;
+			margin: 14px auto 0;
+			max-width: 440px;
+			background: #ffffff;
+			border: 1px solid var(--sand);
+			border-radius: 14px;
+			padding: 12px 14px;
+			gap: 8px;
+			align-items: center;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.pin-panel.is-open {
+			display: flex;
+		}
+
+		.pin-panel input {
+			width: 170px;
+			padding: 8px 10px;
+			border-radius: 10px;
+			border: 1px solid var(--sand);
+			font-size: 13px;
+		}
+	</style>
+</head>
+
+<body>
+		<div id="admin-lock-screen">
+			<form class="lock-card" id="lock-form">
+				<div class="lock-icon" aria-hidden="true">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+						stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+						<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+					</svg>
+				</div>
+				<h2>Admin Access</h2>
+				<p>Enter your admin PIN / password to unlock the editor.</p>
+				<input type="password" id="pin-input" placeholder="Enter PIN" autocomplete="current-password"
+					required />
+				<button type="submit" class="btn" style="width:100%;">Unlock Admin</button>
+				<div class="lock-err" id="lock-err"></div>
+			</form>
+		</div>
+
+		<div class="wrap" id="admin-app" style="display:none;">
+			<header class="top">
+				<h1>Private Admin Editor</h1>
+				<p class="sub">Only you use this page. Save couple details directly inside all 10 standalone templates,
+					then preview or download a ready-to-deploy Netlify ZIP.</p>
+				<div class="top-links">
+					<a class="btn secondary" href="index.html">Open Client Showcase (No Form)</a>
+					<button type="button" class="btn secondary" id="toggle-pin-btn">Change PIN</button>
+					<button type="button" class="btn secondary" id="lock-btn">Lock</button>
+				</div>
+				<div class="pin-panel" id="pin-panel">
+					<input type="password" id="new-pin-input" placeholder="New PIN (min 4 chars)" />
+					<button type="button" class="btn" id="save-pin-btn">Update PIN</button>
+					<span id="pin-msg" style="font-size:12px;color:#166534;"></span>
+				</div>
+			</header>
+
+			<form class="studio-card" id="couple-form">
+				<div class="studio-head">
+					<h2>Couple &amp; Wedding Details</h2>
+					<div class="active-pill" id="active-pair-pill">Active: Aarav Sharma &amp; Ananya Mehta</div>
+				</div>
+
+				<div class="csv-drop" id="csv-drop">
+					<div class="csv-drop-title">Drop Google Form CSV Here</div>
+					<div class="csv-drop-sub">Export responses from Google Forms / Google Sheets as
+						<strong>.csv</strong> and drop the file here to auto-fill everything.</div>
+					<div class="csv-controls">
+						<button type="button" class="btn secondary" id="csv-browse-btn">Choose CSV File</button>
+						<button type="button" class="btn secondary" id="csv-sample-btn">Download Sample CSV</button>
+						<input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
+					</div>
+					<div class="csv-picker-wrap" id="csv-picker-wrap">
+						<label for="csv-row-picker">Select Couple from CSV:</label>
+						<select id="csv-row-picker"></select>
+						<span id="csv-status" style="font-size:12px;color:#166534;font-weight:500;"></span>
+					</div>
+				</div>
+
+				<div class="sec-label">Couple &amp; Families</div>
+				<div class="form-grid">
+					<div class="field"><label for="groomName">Groom Full Name</label><input type="text" id="groomName"
+							value="Aarav Sharma" required /></div>
+					<div class="field"><label for="groomFather">Groom's Father</label><input type="text"
+							id="groomFather" value="Mr. Deepak Sharma" /></div>
+					<div class="field"><label for="groomMother">Groom's Mother</label><input type="text"
+							id="groomMother" value="Mrs. Poonam Sharma" /></div>
+					<div class="field"><label for="brideName">Bride Full Name</label><input type="text" id="brideName"
+							value="Ananya Mehta" required /></div>
+					<div class="field"><label for="brideFather">Bride's Father</label><input type="text"
+							id="brideFather" value="Mr. Pankaj Sharma" /></div>
+					<div class="field"><label for="brideMother">Bride's Mother</label><input type="text"
+							id="brideMother" value="Mrs. Divya Sharma" /></div>
+					<div class="field"><label for="initials">Monogram Initials (Footer)</label><input type="text"
+							id="initials" value="A &amp; A" /></div>
+					<div class="field"><label for="hashtag">Wedding Hashtag</label><input type="text" id="hashtag"
+							value="#ForeverTogether" /></div>
+				</div>
+
+				<div class="sec-label">Main Wedding Date &amp; Venue</div>
+				<div class="form-grid">
+					<div class="field"><label for="weddingDateIso">Wedding Date</label><input type="date"
+							id="weddingDateIso" value="2027-02-21" /></div>
+					<div class="field"><label for="weddingDateText">Display Date Text</label><input type="text"
+							id="weddingDateText" value="Sunday | 21st Feb 2027" /></div>
+					<div class="field"><label for="weddingTime">Muhurat / Wedding Time</label><input type="text"
+							id="weddingTime" value="7:00 PM" /></div>
+					<div class="field"><label for="venueName">Venue Name</label><input type="text" id="venueName"
+							value="Suryagarh Palace, Jaisalmer" /></div>
+					<div class="field span-2"><label for="venueAddress">Full Venue Address</label><input type="text"
+							id="venueAddress" value="Kahala Phata, Sam Road, Jaisalmer, Rajasthan 345001, India" />
+					</div>
+				</div>
+
+				<div class="sec-label">Wedding Functions (Optional Updates)</div>
+				<div class="events-box">
+					<div class="ev-row">
+						<h4>Haldi</h4>
+						<div class="ev-mini-grid"><input type="text" id="ev0Date" placeholder="Date" /><input
+								type="text" id="ev0Time" placeholder="Time" /><input type="text" id="ev0Venue"
+								class="full" placeholder="Venue" /><input type="text" id="ev0Dress" class="full"
+								placeholder="Dress Code (optional)" /></div>
+					</div>
+					<div class="ev-row">
+						<h4>Mehndi</h4>
+						<div class="ev-mini-grid"><input type="text" id="ev1Date" placeholder="Date" /><input
+								type="text" id="ev1Time" placeholder="Time" /><input type="text" id="ev1Venue"
+								class="full" placeholder="Venue" /><input type="text" id="ev1Dress" class="full"
+								placeholder="Dress Code (optional)" /></div>
+					</div>
+					<div class="ev-row">
+						<h4>Sangeet</h4>
+						<div class="ev-mini-grid"><input type="text" id="ev2Date" placeholder="Date" /><input
+								type="text" id="ev2Time" placeholder="Time" /><input type="text" id="ev2Venue"
+								class="full" placeholder="Venue" /><input type="text" id="ev2Dress" class="full"
+								placeholder="Dress Code (optional)" /></div>
+					</div>
+					<div class="ev-row">
+						<h4>Wedding</h4>
+						<div class="ev-mini-grid"><input type="text" id="ev3Date" placeholder="Date" /><input
+								type="text" id="ev3Time" placeholder="Time" /><input type="text" id="ev3Venue"
+								class="full" placeholder="Venue" /><input type="text" id="ev3Dress" class="full"
+								placeholder="Dress Code (optional)" /></div>
+					</div>
+					<div class="ev-row">
+						<h4>Reception</h4>
+						<div class="ev-mini-grid"><input type="text" id="ev4Date" placeholder="Date" /><input
+								type="text" id="ev4Time" placeholder="Time" /><input type="text" id="ev4Venue"
+								class="full" placeholder="Venue" /><input type="text" id="ev4Dress" class="full"
+								placeholder="Dress Code (optional)" /></div>
+					</div>
+				</div>
+
+				<div class="sec-label">Custom Photos &amp; MP3 Song (Optional)</div>
+				<div class="form-grid">
+					<div class="field"><label for="groomPhotoFile">Groom Photo</label><input type="file"
+							id="groomPhotoFile" accept="image/*" /></div>
+					<div class="field"><label for="bridePhotoFile">Bride Photo</label><input type="file"
+							id="bridePhotoFile" accept="image/*" /></div>
+					<div class="field"><label for="galleryFiles">Gallery Photos (up to 6)</label><input type="file"
+							id="galleryFiles" accept="image/*" multiple /></div>
+					<div class="field"><label for="songFile">Background Music (MP3)</label><input type="file"
+							id="songFile" accept="audio/mpeg,.mp3" /></div>
+				</div>
+
+				<div class="actions">
+					<button type="submit" class="btn" id="save-btn">Save Inside All 10 Templates</button>
+					<button type="button" class="btn secondary" id="reset-btn">Reset to Default</button>
+					<span class="status-msg" id="status-msg"></span>
+				</div>
+			</form>
+
+			<h2 class="templates-title">Preview or Export Ready-to-Deploy ZIP</h2>
+			<div class="grid">
+				<div class="card"><span class="badge">Template 1</span>
+					<h3>Shubh Aarambh</h3>
+					<div class="card-btns"><a class="btn" href="template-1/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-1">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 2</span>
+					<h3>Divine Wedding</h3>
+					<div class="card-btns"><a class="btn" href="template-2/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-2">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 3</span>
+					<h3>Royal Aura Luxury</h3>
+					<div class="card-btns"><a class="btn" href="template-3/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-3">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 4</span>
+					<h3>Swayamvar</h3>
+					<div class="card-btns"><a class="btn" href="template-4/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-4">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 5</span>
+					<h3>Shubh Patrika</h3>
+					<div class="card-btns"><a class="btn" href="template-5/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-5">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 6</span>
+					<h3>Muhurtham</h3>
+					<div class="card-btns"><a class="btn" href="template-6/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-6">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 7</span>
+					<h3>Mangalyam</h3>
+					<div class="card-btns"><a class="btn" href="template-7/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-7">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 8</span>
+					<h3>Door With Love</h3>
+					<div class="card-btns"><a class="btn" href="template-8/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-8">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 9</span>
+					<h3>Celestial Promise</h3>
+					<div class="card-btns"><a class="btn" href="template-9/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-9">Download ZIP</a></div>
+				</div>
+				<div class="card"><span class="badge">Template 10</span>
+					<h3>Golden Lantern Affair</h3>
+					<div class="card-btns"><a class="btn" href="template-10/index.html" target="_blank">Preview</a><a
+							class="btn gold" href="/api/zip?template=template-10">Download ZIP</a></div>
+				</div>
+			</div>
+		</div>
+
+		<script src="couple-config.js"></script>
+		<script>
+			(function () {
+				var DEFAULT_HASH = '5313e5bf17148de844ff74be3663d47c6e361ca469b30a36337701233c89a15e'; 
+				var lockScreen = document.getElementById('admin-lock-screen');
+				var adminApp = document.getElementById('admin-app');
+				var lockForm = document.getElementById('lock-form');
+				var pinInput = document.getElementById('pin-input');
+				var lockErr = document.getElementById('lock-err');
+				var lockBtn = document.getElementById('lock-btn');
+				var togglePinBtn = document.getElementById('toggle-pin-btn');
+				var pinPanel = document.getElementById('pin-panel');
+				var newPinInput = document.getElementById('new-pin-input');
+				var savePinBtn = document.getElementById('save-pin-btn');
+				var pinMsg = document.getElementById('pin-msg');
+				var activePin = '';
+
+				async function sha256Hex(str) {
+					var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+					return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+				}
+
+				function updateZipLinks(pin) {
+					document.querySelectorAll('a[href^="/api/zip"]').forEach(function (a) {
+						var base = a.getAttribute('href').split('&pin=')[0];
+						a.setAttribute('href', base + '&pin=' + encodeURIComponent(pin));
+					});
+				}
+
+				async function checkPin(pin) {
+					try {
+						var r = await fetch('/api/auth', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': pin },
+							body: '{}'
+						});
+						if (r.status === 200) return true;
+						if (r.status === 401) return false;
+					} catch (e) { }
+					
+					var storedHash = '';
+					try { storedHash = localStorage.getItem('wi_admin_pin_hash') || ''; } catch (e) { }
+					var enteredHash = await sha256Hex(pin);
+					return enteredHash === (storedHash || DEFAULT_HASH);
+				}
+
+				function unlock(pin) {
+					activePin = pin;
+					try { sessionStorage.setItem('wi_admin_pin', pin); } catch (e) { }
+					updateZipLinks(pin);
+					lockScreen.style.display = 'none';
+					adminApp.style.display = 'block';
+				}
+
+				lockForm.addEventListener('submit', async function (e) {
+					e.preventDefault();
+					lockErr.textContent = '';
+					var pin = pinInput.value;
+					if (await checkPin(pin)) {
+						unlock(pin);
+					} else {
+						lockErr.textContent = 'Incorrect PIN. Please try again.';
+						pinInput.value = '';
+						pinInput.focus();
+					}
+				});
+
+				lockBtn.addEventListener('click', function () {
+					activePin = '';
+					try { sessionStorage.removeItem('wi_admin_pin'); } catch (e) { }
+					adminApp.style.display = 'none';
+					lockScreen.style.display = 'flex';
+					pinInput.value = '';
+					pinInput.focus();
+				});
+
+				togglePinBtn.addEventListener('click', function () {
+					pinPanel.classList.toggle('is-open');
+					pinMsg.textContent = '';
+				});
+
+				savePinBtn.addEventListener('click', async function () {
+					var np = newPinInput.value.trim();
+					if (np.length < 4) { pinMsg.textContent = 'Min 4 characters'; return; }
+					var h = await sha256Hex(np);
+					try { localStorage.setItem('wi_admin_pin_hash', h); } catch (e) { }
+					try {
+						var r = await fetch('/api/change-pin', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': activePin },
+							body: JSON.stringify({ newPin: np })
+						});
+						if (!r.ok) { pinMsg.textContent = 'Update failed'; return; }
+					} catch (e) { }
+					activePin = np;
+					try { sessionStorage.setItem('wi_admin_pin', np); } catch (e) { }
+					updateZipLinks(np);
+					newPinInput.value = '';
+					pinMsg.textContent = 'PIN updated!';
+				});
+
+				(async function restoreSession() {
+					var saved = '';
+					try { saved = sessionStorage.getItem('wi_admin_pin') || ''; } catch (e) { }
+					if (saved && await checkPin(saved)) unlock(saved);
+				})();
+
+				var form = document.getElementById('couple-form');
+				var statusEl = document.getElementById('status-msg');
+				var pillEl = document.getElementById('active-pair-pill');
+				var resetBtn = document.getElementById('reset-btn');
+				var gNameInput = document.getElementById('groomName');
+				var bNameInput = document.getElementById('brideName');
+				var initInput = document.getElementById('initials');
+				var dateIsoInput = document.getElementById('weddingDateIso');
+				var dateTxtInput = document.getElementById('weddingDateText');
+				var initialsTouched = false;
+
+				initInput.addEventListener('input', function () { initialsTouched = true; });
+				function autoInitials() {
+					if (initialsTouched) return;
+					var g = (gNameInput.value.trim()[0] || 'A').toUpperCase();
+					var b = (bNameInput.value.trim()[0] || 'A').toUpperCase();
+					initInput.value = g + ' & ' + b;
+				}
+				gNameInput.addEventListener('input', autoInitials);
+				bNameInput.addEventListener('input', autoInitials);
+
+				dateIsoInput.addEventListener('change', function () {
+					if (!dateIsoInput.value) return;
+					var d = new Date(dateIsoInput.value + 'T12:00:00');
+					if (isNaN(d.getTime())) return;
+					var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+					var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+					var dayNum = d.getDate();
+					var suf = (dayNum % 10 === 1 && dayNum !== 11) ? 'st' : (dayNum % 10 === 2 && dayNum !== 12) ? 'nd' : (dayNum % 10 === 3 && dayNum !== 13) ? 'rd' : 'th';
+					dateTxtInput.value = days[d.getDay()] + ' | ' + dayNum + suf + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+				});
+
+				function readAsDataURL(file) {
+					return new Promise(function (resolve, reject) {
+						var r = new FileReader();
+						r.onload = function () { resolve(r.result); };
+						r.onerror = reject;
+						r.readAsDataURL(file);
+					});
+				}
+
+				function fillForm(cfg) {
+					if (!cfg || !cfg.customized) return;
+					['groomName', 'groomFather', 'groomMother', 'brideName', 'brideFather', 'brideMother', 'initials', 'hashtag', 'weddingDateIso', 'weddingDateText', 'weddingTime', 'venueName', 'venueAddress'].forEach(function (id) {
+						if (cfg[id] && document.getElementById(id)) document.getElementById(id).value = cfg[id];
+					});
+					if (cfg.events && Array.isArray(cfg.events)) {
+						cfg.events.forEach(function (ev, i) {
+							if (!ev) return;
+							if (ev.date && document.getElementById('ev' + i + 'Date')) document.getElementById('ev' + i + 'Date').value = ev.date;
+							if (ev.time && document.getElementById('ev' + i + 'Time')) document.getElementById('ev' + i + 'Time').value = ev.time;
+							if (ev.venue && document.getElementById('ev' + i + 'Venue')) document.getElementById('ev' + i + 'Venue').value = ev.venue;
+							if (ev.dress && document.getElementById('ev' + i + 'Dress')) document.getElementById('ev' + i + 'Dress').value = ev.dress;
+						});
+					}
+					if (cfg.groomName && cfg.brideName) pillEl.textContent = 'Active: ' + cfg.groomName + ' & ' + cfg.brideName;
+				}
+
+				var initial = window.WI_COUPLE_CONFIG;
+				fillForm(initial);
+
+				form.addEventListener('submit', async function (e) {
+					e.preventDefault();
+					statusEl.textContent = 'Saving inside all 10 templates…';
+
+					var events = [0, 1, 2, 3, 4].map(function (i) {
+						return {
+							date: document.getElementById('ev' + i + 'Date').value.trim(),
+							time: document.getElementById('ev' + i + 'Time').value.trim(),
+							venue: document.getElementById('ev' + i + 'Venue').value.trim(),
+							dress: document.getElementById('ev' + i + 'Dress').value.trim()
+						};
+					});
+
+					var payload = {
+						customized: true,
+						groomName: gNameInput.value.trim(),
+						groomFather: document.getElementById('groomFather').value.trim(),
+						groomMother: document.getElementById('groomMother').value.trim(),
+						brideName: bNameInput.value.trim(),
+						brideFather: document.getElementById('brideFather').value.trim(),
+						brideMother: document.getElementById('brideMother').value.trim(),
+						initials: initInput.value.trim(),
+						hashtag: document.getElementById('hashtag').value.trim(),
+						weddingDateIso: dateIsoInput.value.trim(),
+						weddingDateText: dateTxtInput.value.trim(),
+						weddingTime: document.getElementById('weddingTime').value.trim(),
+						venueName: document.getElementById('venueName').value.trim(),
+						venueAddress: document.getElementById('venueAddress').value.trim(),
+						events: events,
+						media: (initial && initial.media) ? initial.media : {}
+					};
+
+					var uploads = {};
+					var gFile = document.getElementById('groomPhotoFile').files[0];
+					var bFile = document.getElementById('bridePhotoFile').files[0];
+					var sFile = document.getElementById('songFile').files[0];
+					var galFiles = Array.from(document.getElementById('galleryFiles').files || []).slice(0, 6);
+					if (gFile) uploads.groomPhoto = await readAsDataURL(gFile);
+					if (bFile) uploads.bridePhoto = await readAsDataURL(bFile);
+					if (sFile) uploads.song = await readAsDataURL(sFile);
+					if (galFiles.length) uploads.gallery = await Promise.all(galFiles.map(readAsDataURL));
+					payload._uploads = uploads;
+
+					var res = await fetch('/api/save', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': activePin },
+						body: JSON.stringify(payload)
+					});
+					var data = await res.json();
+					if (data && data.ok) {
+						initial = data.config;
+						pillEl.textContent = 'Active: ' + payload.groomName + ' & ' + payload.brideName;
+						statusEl.textContent = 'Saved directly inside all 10 templates! Ready to preview or Download ZIP.';
+					}
+				});
+
+				resetBtn.addEventListener('click', async function () {
+					await fetch('/api/reset', { method: 'POST', headers: { 'X-Admin-Pin': activePin }, body: '{}' });
+					location.reload();
+				});
+
+				
+				var csvDrop = document.getElementById('csv-drop');
+				var csvInput = document.getElementById('csv-file-input');
+				var csvBrowseBtn = document.getElementById('csv-browse-btn');
+				var csvSampleBtn = document.getElementById('csv-sample-btn');
+				var csvPickerWrap = document.getElementById('csv-picker-wrap');
+				var csvPicker = document.getElementById('csv-row-picker');
+				var csvStatus = document.getElementById('csv-status');
+				var parsedCsvRows = [];
+
+				function parseCSV(text) {
+					text = (text || '').replace(/^\uFEFF/, '');
+					var rows = [], row = [], cur = '', inQ = false;
+					for (var i = 0; i < text.length; i++) {
+						var ch = text[i], nxt = text[i + 1];
+						if (inQ) {
+							if (ch === '"' && nxt === '"') { cur += '"'; i++; }
+							else if (ch === '"') { inQ = false; }
+							else { cur += ch; }
+						} else {
+							if (ch === '"') { inQ = true; }
+							else if (ch === ',') { row.push(cur.trim()); cur = ''; }
+							else if (ch === '\r' && nxt === '\n') { row.push(cur.trim()); rows.push(row); row = []; cur = ''; i++; }
+							else if (ch === '\n' || ch === '\r') { row.push(cur.trim()); rows.push(row); row = []; cur = ''; }
+							else { cur += ch; }
+						}
+					}
+					if (cur.length || row.length) { row.push(cur.trim()); rows.push(row); }
+					return rows.filter(function (r) { return r.some(function (c) { return c !== ''; }); });
+				}
+
+				function toIsoDate(raw) {
+					raw = (raw || '').trim();
+					if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+					var m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+					if (m) {
+						var a = parseInt(m[1], 10), b = parseInt(m[2], 10), y = m[3];
+						
+						var mon = a > 12 ? b : a, day = a > 12 ? a : b;
+						return y + '-' + String(mon).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+					}
+					var parsed = new Date(raw);
+					if (!isNaN(parsed.getTime())) {
+						return parsed.getFullYear() + '-' + String(parsed.getMonth() + 1).padStart(2, '0') + '-' + String(parsed.getDate()).padStart(2, '0');
+					}
+					return '';
+				}
+
+				function matchCol(headers, patterns) {
+					for (var p = 0; p < patterns.length; p++) {
+						for (var i = 0; i < headers.length; i++) {
+							if (patterns[p].test(headers[i])) return i;
+						}
+					}
+					return -1;
+				}
+
+				function rowToConfig(headers, row) {
+					var h = headers.map(function (x) { return (x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); });
+					function val(patterns) {
+						var idx = matchCol(h, patterns);
+						return idx !== -1 && row[idx] ? row[idx].trim() : '';
+					}
+					var groomName = val([/groom.*full.*name/, /groom.*name/, /dulha.*name/, /^groom$/]);
+					var brideName = val([/bride.*full.*name/, /bride.*name/, /dulhan.*name/, /^bride$/]);
+					var groomFather = val([/groom.*father/, /father.*groom/]);
+					var groomMother = val([/groom.*mother/, /mother.*groom/]);
+					var brideFather = val([/bride.*father/, /father.*bride/]);
+					var brideMother = val([/bride.*mother/, /mother.*bride/]);
+					var initials = val([/initial/, /monogram/]);
+					var hashtag = val([/hashtag/]);
+					var rawDate = val([/wedding.*date/, /main.*date/, /^date$/]);
+					var weddingDateIso = toIsoDate(rawDate);
+					var weddingDateText = val([/display.*date/]);
+					var weddingTime = val([/wedding.*time/, /muhurat/, /^time$/]);
+					var venueName = val([/venue.*name/, /^venue$/]);
+					var venueAddress = val([/venue.*address/, /full.*address/, /address/]);
+
+					var evNames = ['haldi', 'mehndi', 'sangeet', 'wedding', 'reception'];
+					var events = evNames.map(function (ev) {
+						return {
+							date: val([new RegExp(ev + '.*date')]),
+							time: val([new RegExp(ev + '.*time')]),
+							venue: val([new RegExp(ev + '.*(venue|place)')]),
+							dress: val([new RegExp(ev + '.*dress')])
+						};
+					});
+
+					return {
+						customized: true,
+						groomName: groomName,
+						groomFather: groomFather,
+						groomMother: groomMother,
+						brideName: brideName,
+						brideFather: brideFather,
+						brideMother: brideMother,
+						initials: initials,
+						hashtag: hashtag,
+						weddingDateIso: weddingDateIso,
+						weddingDateText: weddingDateText,
+						weddingTime: weddingTime,
+						venueName: venueName,
+						venueAddress: venueAddress,
+						events: events
+					};
+				}
+
+				function applyRowToForm(cfg) {
+					initialsTouched = Boolean(cfg.initials);
+					fillForm(cfg);
+					if (!cfg.initials && cfg.groomName && cfg.brideName) {
+						initialsTouched = false;
+						autoInitials();
+					}
+					if (cfg.weddingDateIso && !cfg.weddingDateText) {
+						dateIsoInput.dispatchEvent(new Event('change'));
+					}
+					statusEl.textContent = 'Loaded from CSV! Review and click "Save Inside All 10 Templates".';
+				}
+
+				function handleCsvFile(file) {
+					if (!file) return;
+					var reader = new FileReader();
+					reader.onload = function () {
+						var table = parseCSV(reader.result);
+						if (table.length < 2) {
+							csvStatus.textContent = 'CSV needs a header row + at least 1 couple row.';
+							csvPickerWrap.classList.add('is-visible');
+							return;
+						}
+						var headers = table[0];
+						parsedCsvRows = table.slice(1).map(function (r) { return rowToConfig(headers, r); });
+						csvPicker.innerHTML = '';
+						parsedCsvRows.forEach(function (c, i) {
+							var opt = document.createElement('option');
+							opt.value = String(i);
+							opt.textContent = 'Row ' + (i + 1) + ': ' + (c.groomName || 'Groom') + ' & ' + (c.brideName || 'Bride') + (c.weddingDateIso ? ' (' + c.weddingDateIso + ')' : '');
+							csvPicker.appendChild(opt);
+						});
+						
+						var lastIdx = parsedCsvRows.length - 1;
+						csvPicker.value = String(lastIdx);
+						csvPickerWrap.classList.add('is-visible');
+						csvStatus.textContent = 'Loaded ' + parsedCsvRows.length + ' couple(s) from ' + file.name;
+						applyRowToForm(parsedCsvRows[lastIdx]);
+					};
+					reader.readAsText(file);
+				}
+
+				csvPicker.addEventListener('change', function () {
+					var idx = parseInt(csvPicker.value, 10);
+					if (!isNaN(idx) && parsedCsvRows[idx]) applyRowToForm(parsedCsvRows[idx]);
+				});
+				csvBrowseBtn.addEventListener('click', function (e) { e.stopPropagation(); csvInput.click(); });
+				csvInput.addEventListener('change', function () { if (csvInput.files[0]) handleCsvFile(csvInput.files[0]); });
+				csvDrop.addEventListener('click', function (e) { if (e.target === csvDrop || e.target.classList.contains('csv-drop-title') || e.target.classList.contains('csv-drop-sub')) csvInput.click(); });
+				csvDrop.addEventListener('dragover', function (e) { e.preventDefault(); csvDrop.classList.add('is-over'); });
+				csvDrop.addEventListener('dragleave', function () { csvDrop.classList.remove('is-over'); });
+				csvDrop.addEventListener('drop', function (e) {
+					e.preventDefault();
+					csvDrop.classList.remove('is-over');
+					if (e.dataTransfer.files && e.dataTransfer.files[0]) handleCsvFile(e.dataTransfer.files[0]);
+				});
+
+				csvSampleBtn.addEventListener('click', function (e) {
+					e.stopPropagation();
+					var sample = [
+						'Groom Name,Groom Father,Groom Mother,Bride Name,Bride Father,Bride Mother,Hashtag,Wedding Date,Wedding Time,Venue Name,Venue Address,Haldi Date,Haldi Time,Haldi Venue,Haldi Dress Code,Mehndi Date,Mehndi Time,Mehndi Venue,Mehndi Dress Code,Sangeet Date,Sangeet Time,Sangeet Venue,Sangeet Dress Code,Wedding Date Event,Wedding Time Event,Wedding Venue,Wedding Dress Code,Reception Date,Reception Time,Reception Venue,Reception Dress Code',
+						'"Rohan Verma","Mr. Suresh Verma","Mrs. Kavita Verma","Meera Kapoor","Mr. Anil Kapoor","Mrs. Sunita Kapoor","#RohanKiMeera","2027-03-14","7:30 PM","Rambagh Palace, Jaipur","Bhawani Singh Rd, Rambagh, Jaipur, Rajasthan 302005","12 Mar 2027","11:00 AM","Rambagh Lawns","Yellow","12 Mar 2027","4:30 PM","Courtyard, Rambagh","Green & Gold","13 Mar 2027","7:00 PM","Durbar Hall","Indo-Western","14 Mar 2027","7:30 PM","Rambagh Palace","Red & Gold","15 Mar 2027","8:00 PM","Grand Ballroom","Black Tie / Sarees"'
+					].join('\n');
+					var blob = new Blob([sample], { type: 'text/csv;charset=utf-8;' });
+					var a = document.createElement('a');
+					a.href = URL.createObjectURL(blob);
+					a.download = 'sample-google-form-responses.csv';
+					a.click();
+				});
+			})();
+		</script>
+</body>
+
+</html>
